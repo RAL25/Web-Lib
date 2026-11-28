@@ -179,7 +179,7 @@ PORT=3000
 4. Suba o container do MySQL via Docker Compose:
 
 ```bash
-docker-compose up -d
+docker compose up -d
 
 ```
 

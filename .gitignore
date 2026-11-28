@@ -5,6 +5,7 @@ Backend/node_modules
 Backend/BD
 Backend/dist
 Backend/.env
+Backend/.env.test
 Backend/generated/prisma
 Backend/teste
 
@@ -14,3 +15,7 @@ Frontend/dist
 Frontend/.env
 Frontend/generated/prisma
 Frontend/teste
+
+# Playwright
+Frontend/playwright-report/
+Frontend/test-results/

@@ -28,17 +28,23 @@ api.interceptors.request.use(
 // Interceptor de Resposta (Response Interceptor)
 api.interceptors.response.use(
   (response) => {
-    // Se a resposta deu sucesso (2xx), apenas repassa os dados
     return response;
   },
+
   (error) => {
-    // Se o erro for 401 (Não autorizado), significa que o token venceu ou é inválido
-    if (error.response && error.response.status === 401) {
+    const status = error.response?.status;
+
+    // Identifica se o erro ocorreu durante o login
+    const isLoginRequest = error.config?.url === "/login";
+
+    // Redireciona somente se o erro 401 não veio do login
+    if (status === 401 && !isLoginRequest) {
       console.warn("Sessão expirada. Redirecionando para o login...");
 
-      localStorage.removeItem("token"); // Apaga o token inválido
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      localStorage.removeItem("usuario");
 
-      // Força o redirecionamento para a tela de login (usando a API nativa do navegador)
       window.location.href = "/login";
     }
 
